@@ -1,1 +1,11 @@
-Welcome to the tech-docs wiki!
+[about git](https://github.com/ryanzhang5/tech-docs/wiki/about-git)
+
+[core java](https://github.com/ryanzhang5/tech-docs/wiki/Core-Java)
+
+[database](https://github.com/ryanzhang5/tech-docs/wiki/Database)
+
+[jdbc](https://github.com/ryanzhang5/tech-docs/wiki/Jdbc)
+
+[sping-3.1.1](https://github.com/ryanzhang5/tech-docs/wiki/spring-3.1.1)
+
+[Aop Mechanism](https://github.com/ryanzhang5/tech-docs/wiki/AOP-Mechanism)
