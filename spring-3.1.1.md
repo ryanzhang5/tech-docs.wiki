@@ -1,0 +1,110 @@
+## Logging
+Logging it is the only mandatory external dependency
+
+To make Log4j work ,all you need to do is put commons-logging.jar and log4j.jar on the classpath, and provide 
+
+it with a configuration file (log4j.properties or log4j.xml)
+
+## AOP
+
+public class SimplePojo implements Pojo {
+
+public void foo() {
+
+// this next method invocation is a direct call on the 'this' reference
+
+this.bar();
+
+}
+
+public void bar() {
+
+// some logic...
+
+}
+
+}
+
+
+public class Main {
+
+public static void main(String[] args) {
+
+ProxyFactory factory = new ProxyFactory(new SimplePojo());
+
+factory.addInterface(Pojo.class);
+
+factory.addAdvice(new RetryAdvice());
+
+Pojo pojo = (Pojo) factory.getProxy();
+
+// this is a method call on the proxy!
+
+pojo.foo();
+
+}
+
+}
+
+The key thing to understand here is that the client code inside the main(..) of the Main class has a
+
+reference to the proxy. This means that method calls on that object reference will be calls on the proxy,
+
+and as such the proxy will be able to delegate to all of the interceptors (advice) that are relevant to that
+
+particular method call. However, once the call has finally reached the target object, the SimplePojo
+
+reference in this case, any method calls that it may make on itself, such as this.bar() or this.foo(), are
+
+ going to be invoked against the this reference, and not the proxy. This has important implications. It 
+
+means that self-invocation is not going to result in the advice associated with a
+
+method invocation getting a chance to execute.
+
+[Aop Mechanism](https://github.com/ryanzhang5/multi-test/wiki/AOP-Mechanism)
+
+## Advisor
+
+In Spring, an Advisor is an aspect that contains just a single advice object associated with a pointcut
+expression.
+Apart from the special case of introductions, any advisor can be used with any advice.
+org.springframework.aop.support.**DefaultPointcutAdvisor** is the most commonly
+used advisor class. For example, it can be used with a MethodInterceptor, BeforeAdvice or
+ThrowsAdvice.
+
+## Propagation
+
+REQUIRED(TransactionDefinition.PROPAGATION_REQUIRED)
+
+        ---------Support a current transaction, create a new one if none exists.
+SUPPORTS(TransactionDefinition.PROPAGATION_SUPPORTS)
+
+        ---------Support a current transaction, execute non-transactionally if none exists.
+MANDATORY(TransactionDefinition.PROPAGATION_MANDATORY)
+      
+        --------Support a current transaction, throw an exception if none exists.
+
+REQUIRES_NEW(TransactionDefinition.PROPAGATION_REQUIRES_NEW)
+
+        ------Create a new transaction, suspend the current transaction if one exists.
+NOT_SUPPORTED(TransactionDefinition.PROPAGATION_NOT_SUPPORTED)
+
+         ----- Execute non-transactionally, suspend the current transaction if one exists.
+NEVER(TransactionDefinition.PROPAGATION_NEVER)
+
+          ---------- Execute non-transactionally, throw an exception if a transaction exists.
+NESTED(TransactionDefinition.PROPAGATION_NESTED)
+
+	  --------------Execute within a nested transaction if a current transaction exists,
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
