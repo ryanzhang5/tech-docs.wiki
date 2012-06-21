@@ -1,0 +1,36 @@
+## Reference
+
+void testRef(D d){
+
+d.setName("ddddd");//caler's d1 name property will also changed to "ddddd"
+
+d = new D(); // now d and d1 point to different object
+
+}
+
+void caller(){
+
+D d1 = new D();
+
+}
+
+## this
+
+The this keyword—which can be used only inside a non-static method—produces the reference to the object that the method has been called for.
+If you call a dynamically-bound method inside a constructor, the overridden definition for that method is used. 
+
+[test code for keyword this](https://github.com/ryanzhang5/multi-test/blob/master/my-test/src/main/java/org/thinking/polymorphism/PolyConstructors.java)
+
+
+## Type Info
+### Class.getDeclaredMethods()  vs Class.getMethods()
+
+getDeclaredMethods Returns an array of Method objects reflecting all the methods declared by the class or interface represented by this Class object. This includes public, protected, default (package) access, and private methods, but excludes inherited methods
+
+getMethods Returns an array containing Method objects reflecting all the public member methods of the class or interface represented by this Class object, including those declared by the class or interface and those inherited from superclasses and superinterfaces.
+
+### Method.setAccessible(boolean flag)
+
+ Set the accessible flag for this object to the indicated boolean value.  A value of true indicates that
+ the reflected object should suppress Java language access checking when it is used.  A value of false indicates that the reflected object should enforce Java language access checks.
+    
