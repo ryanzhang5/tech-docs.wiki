@@ -12,7 +12,7 @@ c. Transaction A reads the same row a second time and gets different results
 phantom reads occur when:
 
 a. Transaction A reads all rows that satisfy a WHERE condition  
-b. Transaction B inserts an additional row that satisfies the same condition 
+b. Transaction B inserts an additional row that satisfies the same condition                             
 c. Transaction A reevaluates the WHERE condition and picks up the additional "phantom" row
 
 
