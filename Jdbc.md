@@ -1,3 +1,31 @@
+## Transaction Isolation Levels
+
+dirty reads occur when transactions are allowed to see uncommitted changes to the data. In other words, changes made inside a transaction are visible outside the transaction before they are commited. If the changes are rolled back instead of being committed, it is possible for other transactions to have done work based on incorrect, transient data.
+
+nonrepeatable reads occur when:
+
+a. Transaction A reads a row
+b. Transaction B changes the row
+c. Transaction A reads the same row a second time and gets different results
+
+phantom reads occur when:
+
+a. Transaction A reads all rows that satisfy a WHERE condition
+b. Transaction B inserts an additional row that satisfies the same condition
+c. Transaction A reevaluates the WHERE condition and picks up the additional "phantom" row
+
+
+JDBC augments the four levels of transaction isolation defined by SQL99, by adding TRANSACTION_NONE. From least restrictive to most restrictive, the transaction isolation levels are:
+1. TRANSACTION_NONE — indicates that the driver does not support transactions,which means that it is not a JDBC compliant driver.
+2. TRANSACTION_READ_UNCOMMITTED — allows transactions to see uncommitted changes to the data. This means that dirty reads, nonrepeatable reads, and phantom reads are possible.
+3. TRANSACTION_READ_COMMITTED — means that any changes made inside a transaction are not visible outside the transaction until the transaction is committed. This prevents dirty reads, but nonrepeatable reads and phantom reads are still possible.
+4. TRANSACTION_REPEATABLE_READ — disallows dirty reads and nonrepeatable reads. Phantom read are still possible.
+5. TRANSACTION_SERIALIZABLE — specifies that dirty reads, nonrepeatable reads, and phantom reads are prevented.
+
+The Connection method setTransactionIsolation is provided to allow clients to change the transaction isolation level for a given Connection object. The new isolation level remains in effect for the remainder of the session or until the next invocation of the setTransactionIsolation method.
+
+
+
 JDBC Application ----directly use DataSource API
 
 Application Server-----provides its clients with an implementation of the DataSource interface that makes connection pooling transparent to the client. As a result, the client gets better performance and scalability while using the same JNDI and DataSource APIs as before.
