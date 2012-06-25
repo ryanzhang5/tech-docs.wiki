@@ -4,9 +4,10 @@ dirty reads occur when transactions are allowed to see uncommitted changes to th
 
 nonrepeatable reads occur when:
 
-a. Transaction A reads a row 
+a. Transaction A reads a row                                                                    
 b. Transaction B changes the row 
 c. Transaction A reads the same row a second time and gets different results 
+
 
 phantom reads occur when:
 
