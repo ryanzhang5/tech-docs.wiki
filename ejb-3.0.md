@@ -15,9 +15,9 @@ interceptor section of ejb-jar.xml
 ***
 
 ## META-INF/jboss.xml
-***
+
 
 META-INF/application.xml
-***
+
 
 
