@@ -16,6 +16,8 @@ interceptor section of ejb-jar.xml
 
 ## META-INF/jboss.xml
 
+You can use the @EJB annotation to inject EJB references and @Resource to access datasources.
+
 
 ## META-INF/application.xml
 
