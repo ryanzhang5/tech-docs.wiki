@@ -27,3 +27,27 @@ remote interface will be of the form EARName/BeanName/remote. Similarly the loca
 the default jndi-name of the form EARName/BeanName/local. 
 
 
+@Stateless
+public class MyStatelessBean implements MyStatelessLocal, MyStatelessRemote {
+    @PersistenceContext(unitName="myPC")
+    private EntityManager mgr;
+
+    @TransationAttribute(TransactionAttributeType.SUPPORTED)
+    public void processObjects(List<Object> objs) {
+        // this method just processes the data; no need for a transaction
+        for(Object obj : objs) {
+            this.process(obj);
+        }
+    }
+
+    @TransationAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public void process(Object obj) {
+        // do some work with obj that must be in the scope of a transaction
+
+        this.mgr.merge(obj);
+        // ...
+        this.mgr.merge(obj);
+        // ...
+        this.mgr.flush();
+    }
+}
