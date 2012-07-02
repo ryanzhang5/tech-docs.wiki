@@ -51,3 +51,7 @@ public class MyStatelessBean implements MyStatelessLocal, MyStatelessRemote {
         this.mgr.flush();
     }
 }
+
+get TransactionRequiredException every time merge() is called.
+
+--->TransactionAttributeTypes are only taken into consideration when crossing Bean boundaries. When calling methods within the same bean TransactionAttributeTypes have no effect, no matter what Types are put on the methods.
