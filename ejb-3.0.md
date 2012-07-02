@@ -3,7 +3,8 @@ http://www.jboss.org/ejb3/docs
 
 ## META-INF/persistence.xml
 
-
+you might have multiple instances of persistence-unit defined in the same application, you typically need to explicitly tell the @PersistenceContext annotation which unit you want to inject. For instance, @PersistenceContext(name="myapp") injects the EntityManager from the persistence-unit named "myapp".
+However, if you deploy your EAR application in its own scoped classloader and have only one persistence-unit defined in the whole application, you can omit the "name" on @PersistenceContext.
 
 ## ejb-jar.xml 
 
@@ -24,6 +25,5 @@ You can use the @EJB annotation to inject EJB references and @Resource to access
 When a EJB packaged in a jar file is deployed as part of an EAR, the default jndi-name for the business-
 remote interface will be of the form EARName/BeanName/remote. Similarly the local business-remote will have 
 the default jndi-name of the form EARName/BeanName/local. 
-
 
 
