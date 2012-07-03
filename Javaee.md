@@ -1,4 +1,6 @@
-Java Transaction API (JTA) &&  Java Transaction Service (JTS)
+[JTA](http://en.wikipedia.org/wiki/Java_Transaction_API)
+
+## JTA VS JTS
 
 Java Transaction API (JTA) specifies standard Java interfaces between a transaction manager and the parties involved in a distributed transaction system: the resource manager, the application server, and the transactional applications. 
 
