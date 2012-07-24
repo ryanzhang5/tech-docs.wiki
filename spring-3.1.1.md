@@ -3,7 +3,7 @@
 
 The noNamespaceSchemaLocation attribute references an XML Schema document that does not have a target namespace.
 
-<xsi:noNamespaceSchemaLocation="anyURI" >
+`<xsi:noNamespaceSchemaLocation="anyURI" >`
 Attributes
 anyURI
 The location of a schema that contains unqualified (a schema without a namespace) schema constructs.
