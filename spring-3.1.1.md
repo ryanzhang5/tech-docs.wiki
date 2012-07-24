@@ -1,5 +1,6 @@
 ## xml validation
 [validating with xml schema](http://docs.oracle.com/javaee/1.4/tutorial/doc/JAXPDOM8.html)
+
 The noNamespaceSchemaLocation attribute references an XML Schema document that does not have a target namespace.
 
 <xsi:noNamespaceSchemaLocation="anyURI" >
