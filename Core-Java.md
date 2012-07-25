@@ -33,4 +33,13 @@ getMethods Returns an array containing Method objects reflecting all the public 
 
  Set the accessible flag for this object to the indicated boolean value.  A value of true indicates that
  the reflected object should suppress Java language access checking when it is used.  A value of false indicates that the reflected object should enforce Java language access checks.
+
+## Generics
+
+Type inference doesn’t work for anything other than assignment. If you pass the result of a
+method call such as New.map( ) as an argument to another method, the compiler will not
+try to perform type inference. Instead it will treat the method call as though the return value
+is assigned to a variable of type Object.
+
+
     
