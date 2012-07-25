@@ -41,5 +41,10 @@ method call such as New.map( ) as an argument to another method, the compiler wi
 try to perform type inference. Instead it will treat the method call as though the return value
 is assigned to a variable of type Object.
 
+It is possible to explicitly specify the type in a generic method, although the syntax is rarely
+needed. To do so, you place the type in angle brackets after the dot and immediately
+preceding the method name. When calling a method from within the same class, you must
+use this before the dot, and when working with static methods, you must use the class name
+before the dot. 
 
     
