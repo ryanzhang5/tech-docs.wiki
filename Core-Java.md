@@ -39,15 +39,11 @@ getMethods Returns an array containing Method objects reflecting all the public 
 Notice that with a generic class, you must specify the type parameters when you instantiate the class. But with a generic method, you don’t usually have to specify the parameter types,because the compiler can figure that out for you. This is called type argument inference. 
 
 
-Type inference doesn’t work for anything other than assignment. If you pass the result of a
-method call such as New.map( ) as an argument to another method, the compiler will not
-try to perform type inference. Instead it will treat the method call as though the return value
-is assigned to a variable of type Object.
+Type inference doesn’t work for anything other than assignment. If you pass the result of a method call such as New.map( ) as an argument to another method, the compiler will not try to perform type inference. Instead it will treat the method call as though the return value is assigned to a variable of type Object.
 
-It is possible to explicitly specify the type in a generic method, although the syntax is rarely
-needed. To do so, you place the type in angle brackets after the dot and immediately
-preceding the method name. When calling a method from within the same class, you must
-use this before the dot, and when working with static methods, you must use the class name
-before the dot. 
+It is possible to explicitly specify the type in a generic method, although the syntax is rarely needed. To do so, you place the type in angle brackets after the dot and immediately preceding the method name. When calling a method from within the same class, you must use this before the dot, and when working with static methods, you must use the class name before the dot. 
+
+Java generics are implemented using erasure. This means that any specific type information is erased when you use a generic. Inside the generic, the only thing that you know is that you’re using an object. So List<String> and List< Integer> are, in fact, the same type at run time. Both forms are "erased" to their raw type, List. 
+
 
     
