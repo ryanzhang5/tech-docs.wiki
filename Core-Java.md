@@ -36,6 +36,9 @@ getMethods Returns an array containing Method objects reflecting all the public 
 
 ## Generics
 
+Notice that with a generic class, you must specify the type parameters when you instantiate the class. But with a generic method, you don’t usually have to specify the parameter types,because the compiler can figure that out for you. This is called type argument inference. 
+
+
 Type inference doesn’t work for anything other than assignment. If you pass the result of a
 method call such as New.map( ) as an argument to another method, the compiler will not
 try to perform type inference. Instead it will treat the method call as though the return value
