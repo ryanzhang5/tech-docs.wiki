@@ -23,6 +23,13 @@ If you call a dynamically-bound method inside a constructor, the overridden defi
 
 
 ## Type Info
+
+using .class syntax to get a reference to the class doesn't cause initialization. However, Class.forName( ) initializes the class immediately in order to produce the Class reference,
+
+If a static final value is a "compile-time constant," that value can be read without causing the class to be initialized. Making a field static and final, however, does not guarantee this behavior:because it may  be a non-compile-time constant.
+
+
+
 ### Class.getDeclaredMethods()  vs Class.getMethods()
 
 getDeclaredMethods Returns an array of Method objects reflecting all the methods declared by the class or interface represented by this Class object. This includes public, protected, default (package) access, and private methods, but excludes inherited methods
