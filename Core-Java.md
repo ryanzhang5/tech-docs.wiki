@@ -28,7 +28,19 @@ using .class syntax to get a reference to the class doesn't cause initialization
 
 If a static final value is a "compile-time constant," that value can be read without causing the class to be initialized. Making a field static and final, however, does not guarantee this behavior:because it may  be a non-compile-time constant.
 
+forms of RTTI, including:
+1. The classic cast; e.g., "(Shape)," which uses RTTI to make sure the cast is correct. This will throw a ClassCastException if you’ve performed a bad cast.
+2. The Class object representing the type of your object. The Class object can be queried for useful runtime information.
 
+There’s a third form of RTTI in Java. This is the keyword instanceof, which tells you if an
+object is an instance of a particular type
+
+Class.isInstance(Object obj)
+Determines if the specified Object is assignment-compatiblewith the object represented by this Class
+
+Class.isAssignableFrom(Class<?> cls)
+
+Determines if the class or interface represented by this Class object is either the same as, or is a superclass or superinterface of, the class or interface represented by the specified Class parameter.
 
 ### Class.getDeclaredMethods()  vs Class.getMethods()
 
