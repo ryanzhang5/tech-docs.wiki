@@ -6,6 +6,8 @@
 
 [ejb-3.0](https://github.com/ryanzhang5/tech-docs/wiki/ejb-3.0)
 
+[hibernate4.1](https://github.com/ryanzhang5/tech-docs/wiki/Hibernate-4.1)
+
 [Javaee](https://github.com/ryanzhang5/tech-docs/wiki/Javaee)
 
 [jdbc](https://github.com/ryanzhang5/tech-docs/wiki/Jdbc)
