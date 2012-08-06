@@ -46,5 +46,8 @@ It is possible to set a default for all relations in the Hibernate configuration
 
 `<property name="default_batch_fetch_size">4</property>`
 
-
+## hibernate.jdbc.fetch_size	
+A non-zero value determines the JDBC fetch size (calls Statement.setFetchSize()).
+## hibernate.jdbc.batch_size	
+A non-zero value enables use of JDBC2 batch updates by Hibernate. e.g. recommended values between 5 and 30
 	
