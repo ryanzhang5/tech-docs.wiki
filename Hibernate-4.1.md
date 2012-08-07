@@ -1,3 +1,5 @@
+[documentation](http://docs.jboss.org/hibernate/orm/4.1/manual/en-US/html_single)
+
 public void persist(Object object);
 
 Make a transient instance persistent. This operation cascades to associated instances if the association is mapped with cascade="persist"
