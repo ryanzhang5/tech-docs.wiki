@@ -123,7 +123,7 @@ Hibernate:
     where stockdaily0_.STOCK_ID=?
 The batch-size did nothing here, it is not how batch-size work. See this statement.
 
-The batch-size fetching strategy is not define how many records inside in the collections are loaded. Instead, it defines how many collections should be loaded.
+**_The batch-size fetching strategy is not define how many records inside in the collections are loaded. Instead, it defines how many collections should be loaded._**
 — Repeat N times until you remember this statement —
 Another example
 Let see another example, you want to print out all the stock records and its related stock daily records (collections) one by one.
