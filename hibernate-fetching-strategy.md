@@ -46,15 +46,16 @@ Let explore how fetch strategies affect the Hibernate generated SQL statement.
 ## Fetch="Select" Or @Fetch(FetchMode.SELECT)
 This is the default fetching strategy. it enabled the lazy loading of all it’s related collections. Let see the example…
 
-`Stock stock = (Stock)session.get(Stock.class, 114); 
+`
+Stock stock = (Stock)session.get(Stock.class, 114); 
 Set sets = stock.getStockDailyRecords();
  
-
 for ( Iterator iter = sets.iterator();iter.hasNext(); ) { 
       StockDailyRecord sdr = (StockDailyRecord) iter.next();
       System.out.println(sdr.getDailyRecordId());
       System.out.println(sdr.getDate());
-}`
+}
+`
 Output
 
 Hibernate: 
