@@ -46,7 +46,7 @@ Let explore how fetch strategies affect the Hibernate generated SQL statement.
 ## Fetch="Select" Or @Fetch(FetchMode.SELECT)
 This is the default fetching strategy. it enabled the lazy loading of all it’s related collections. Let see the example…
 
-`
+
 Stock stock = (Stock)session.get(Stock.class, 114); 
 Set sets = stock.getStockDailyRecords();
  
@@ -55,7 +55,7 @@ for ( Iterator iter = sets.iterator();iter.hasNext(); ) {
       System.out.println(sdr.getDailyRecordId());
       System.out.println(sdr.getDate());
 }
-`
+
 Output
 
 Hibernate: 
@@ -72,7 +72,7 @@ Hibernate generated two select statements
 
 
  
-2. Fetch="Join" Or @Fetch(FetchMode.JOIN)
+## Fetch="Join" Or @Fetch(FetchMode.JOIN)
 The "join" fetching strategy will disabled the lazy loading of all it's related collections. Let see the example…
 
 //call select from stock and stock_daily_record
@@ -100,7 +100,7 @@ Hibernate generated only one select statement, it retrieve all its related colle
 
 1. Select statement to retrieve the Stock records and outer join its related collections.
 
-3. Batch-Size="10″ Or @BatchSize(Size = 10)
+## Batch-Size="10″ Or @BatchSize(Size = 10)
 This 'batch size' fetching strategy is always misunderstanding by many Hibernate developers. Let see the *misunderstand* concept here…
 
 Stock stock = (Stock)session.get(Stock.class, 114); 
@@ -192,7 +192,7 @@ Now, Hibernate will per-fetch the collections, with a select *in* statement. If 
 
 With batch-size enabled, it simplify the select statements from 21 select statements to 3 select statements.
 
-4. Fetch="Subselect" Or @Fetch(FetchMode.SUBSELECT)
+## Fetch="Subselect" Or @Fetch(FetchMode.SUBSELECT)
 This fetching strategy is enable all its related collection in a sub select statement. Let see the same query again..
 
 List<Stock> list = session.createQuery("from Stock").list();
@@ -224,7 +224,7 @@ Hibernate:
             from
                 mkyong.stock stock0_
         )
-With “subselect” enabled, it will create two select statements.
+With "subselect" enabled, it will create two select statements.
 
 1. Select statement to retrieve all the Stock records.
 2. Select all its related collections in a sub select query.
