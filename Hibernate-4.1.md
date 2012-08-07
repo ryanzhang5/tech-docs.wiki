@@ -59,7 +59,7 @@ A non-zero value enables use of JDBC2 batch updates by Hibernate. e.g. recommend
 
 
 
-Fetching Strategies
+# Fetching Strategies
 There are four fetching strategies
 
 1. fetch-"join" = Disable the lazy loading, always load all the collections and entities.
