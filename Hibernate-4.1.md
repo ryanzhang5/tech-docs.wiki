@@ -7,6 +7,12 @@ Make a transient instance persistent. This operation cascades to associated inst
 public Serializable save(Object object);
 Persist the given transient instance, first assigning a generated identifier. (Or using the current value of the identifier property if the assigned generator is used.) This operation cascades to associated instances if the association is mapped with cascade="save-update"
 
+## inverse
+`@OneToMany(fetch=FetchType.LAZY,cascade=CascadeType.ALL,mappedBy="team")
+	@JoinColumn(name="team_id")
+	public Set<Player> getPlayers() {
+		return players;
+	}`
 
 ## performance
 
