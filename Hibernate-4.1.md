@@ -13,6 +13,7 @@ Persist the given transient instance, first assigning a generated identifier. (O
 	public Set<Player> getPlayers() {
 		return players;
 	}`
+mappedBy is same as inverse="true", we must define @JoinColumn(name="team_id") if we don't have mappedBy
 
 ## performance
 
