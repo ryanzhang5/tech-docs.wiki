@@ -13,9 +13,9 @@ Persist the given transient instance, first assigning a generated identifier. (O
 	public Set<Player> getPlayers() {
 		return players;
 	}`
-_**mappedBy is same as inverse="true", we must define @JoinColumn(name="team_id") if we don't have mappedBy**_
+_**mappedBy is same as inverse="true", we must define @JoinColumn(name="team_id") if we don't have mappedBy**_**
 
-_**## performance**_
+## performance
 
 The following code printing the books will create one SQL query per book to initialize the chapters. We get 1+n queries in total. One for the books and n for the chapters, if we have n books.
 
