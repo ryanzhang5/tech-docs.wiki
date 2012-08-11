@@ -1,3 +1,26 @@
+java and javac
+
+javac org/hibernate/annota/RyanTest.java
+
+## java org.hibernate.annota.RyanTest
+ 
+ javac -d /home/ryan/target/classes -classpath /home/ryan/target/classes:
+ /home/ryan/.m2/repository/org/springframework/spring-core/3.1.1.RELEASE/spring-core-3.1.1.RELEASE.jar:
+ /home/ryan/.m2/repository/org/springframework/spring-orm/3.1.1.RELEASE/spring-orm-3.1.1.RELEASE.jar:
+ /home/ryan/.m2/repository/org/springframework/spring-beans/3.1.1.RELEASE/spring-beans-3.1.1.RELEASE.jar:
+ /home/ryan/.m2/repository/mysql/mysql-connector-java/5.1.20/mysql-connector-java-5.1.20.jar: 
+
+ /home/ryan/src/main/java/org/hibernate/hduo/TeamManagerImpl.java
+ 
+ 
+ jar -cvf aaa.jar -C classes/ .
+ 
+ 
+ echo Main-class: org.hibernate.annota.RyanTest >main.txt
+ jar -cvfm abc.jar main.txt -C classes/ .
+ java -jar abc.jar 
+
+
 ## Reference
 
 void testRef(D d){
