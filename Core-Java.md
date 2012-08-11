@@ -1,8 +1,8 @@
-java and javac
+## java and javac
 
 javac org/hibernate/annota/RyanTest.java
 
-## java org.hibernate.annota.RyanTest
+java org.hibernate.annota.RyanTest
  
  javac -d /home/ryan/target/classes -classpath /home/ryan/target/classes:
  /home/ryan/.m2/repository/org/springframework/spring-core/3.1.1.RELEASE/spring-core-3.1.1.RELEASE.jar:
