@@ -84,5 +84,14 @@ It is possible to explicitly specify the type in a generic method, although the 
 
 Java generics are implemented using erasure. This means that any specific type information is erased when you use a generic. Inside the generic, the only thing that you know is that you’re using an object. So List<String> and List< Integer> are, in fact, the same type at run time. Both forms are "erased" to their raw type, List. 
 
+## Nio
+ByteBuffer.flip(),clear(),rewind()
 
-    
+flip:The limit is set to the current position and then the position is set to zero.  If the mark is defined then it is discarded.
+After a sequence of channel-read or put operations, invoke this method to prepare for a sequence of channel-write or relative get operations.  For example:
+     
+     
+      buf.put(magic);    // Prepend header
+      in.read(buf);      // Read data into rest of buffer
+      buf.flip();        // Flip buffer
+      out.write(buf);    // Write header + data to channel
