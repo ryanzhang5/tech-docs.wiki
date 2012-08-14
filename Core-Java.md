@@ -87,7 +87,7 @@ Java generics are implemented using erasure. This means that any specific type i
 ## Nio
 ByteBuffer.flip(),clear(),rewind()
 
-flip:The limit is set to the current position and then the position is set to zero.  If the mark is defined then it is discarded.
+flip:The _**limit**_ is set to the _**current position**_ and then the _**position**_ is set to _**zero**_.  If the _**mark**_ is defined then it is _**discarded**_.
 After a sequence of channel-read or put operations, invoke this method to prepare for a sequence of channel-write or relative get operations.  For example:
      
      
@@ -97,9 +97,18 @@ After a sequence of channel-read or put operations, invoke this method to prepar
       out.write(buf);    // Write header + data to channel
 
 
-clear():Clears this buffer.  The position is set to zero, the limit is set to the capacity, and the mark is discarded.
+clear():Clears this buffer.  The _**position**_ is set to _**zero**_, the _**limit**_ is set to the _**capacity**_, and the _**mark**_ is _**discarded**_.
      
 Invoke this method before using a sequence of channel-read or put operations to fill this buffer.  For example:
            
       buf.clear();     // Prepare buffer for reading
       in.read(buf);    // Read data
+
+
+rewind(): Rewinds this buffer.  The _**position**_ is set to _**zero**_ and the _**mark**_ is _**discarded**_.
+     
+Invoke this method before a sequence of channel-write or get operations, assuming that the limit has already been set appropriately.  For example:
+     
+     
+      out.write(buf);    // Write remaining data
+      buf.rewind();      // Rewind buffer
