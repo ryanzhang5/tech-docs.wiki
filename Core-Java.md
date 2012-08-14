@@ -95,3 +95,11 @@ After a sequence of channel-read or put operations, invoke this method to prepar
       in.read(buf);      // Read data into rest of buffer
       buf.flip();        // Flip buffer
       out.write(buf);    // Write header + data to channel
+
+
+clear():Clears this buffer.  The position is set to zero, the limit is set to the capacity, and the mark is discarded.
+     
+Invoke this method before using a sequence of channel-read or put operations to fill this buffer.  For example:
+           
+      buf.clear();     // Prepare buffer for reading
+      in.read(buf);    // Read data
