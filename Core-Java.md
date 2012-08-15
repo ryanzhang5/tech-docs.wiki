@@ -122,4 +122,7 @@ _**sleep**_ and _**join**_ may be aborted by calling _**interrupt**_( )  _**so a
 
 _**synchronized method a() call un-synchronized method b(),calling thread still hold that lock during that process ,that lock will release until call thread leave a()**_
 
+When you are using Lock objects, it is important to internalize the idiom shown here: Right after the call to lock( ), you must place a try-finally statement with unlock( ) in the finally clause—this is the only way to guarantee that the lock is always released. Note that the return statement must occur inside the try clause to ensure that the unlock( ) doesn’t happen too early and expose the data to a second task.
+
+
 
