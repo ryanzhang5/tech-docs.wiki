@@ -124,5 +124,14 @@ _**synchronized method a() call un-synchronized method b(),calling thread still 
 
 When you are using Lock objects, it is important to internalize the idiom shown here: Right after the call to lock( ), you must place a try-finally statement with unlock( ) in the finally clause—this is the only way to guarantee that the lock is always released. Note that the return statement must occur inside the try clause to ensure that the unlock( ) doesn’t happen too early and expose the data to a second task.
 
+`
+private int i = 0;
+public int getValue() { return i; }
+private synchronized void evenIncrement() { i++; i++; }
+
+`
+
+Although return i is indeed an atomic operation, the lack of synchronization allows the value to be read while the object is in an unstable intermediate state. On top of this, since i is also not volatile, there will be visibility problems. Both getValue( ) and evenIncrement( ) must be synchronized.The atomic operations that are supposed to be safe are the reading and assignment of primitives. 
+
 
 
