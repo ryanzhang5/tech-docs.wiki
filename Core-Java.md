@@ -116,4 +116,7 @@ Invoke this method before a sequence of channel-write or get operations, assumin
 ## Concurrency
 Thread.yield( ) is a suggestion to the thread scheduler that says, "I’ve done the important parts of my cycle and this would be a good time to switch to another task for a while." 
 
+daemon threads will terminate their run( ) methods without executing finally clauses:
+
+
 
