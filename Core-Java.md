@@ -116,7 +116,12 @@ Invoke this method before a sequence of channel-write or get operations, assumin
 ## Concurrency
 Thread.yield( ) is a suggestion to the thread scheduler that says, "I’ve done the important parts of my cycle and this would be a good time to switch to another task for a while." 
 
-daemon threads will terminate their run( ) methods without executing finally clauses:
+daemon threads will terminate their run( ) methods without executing finally clauses
+
+_**sleep**_ and _**join**_ may be aborted by calling _**interrupt**_( )  _**so a try-catch clause is required to catch InterruptedException**_ . Inside the catch clause, the interruption is reported, along with the value of .When another thread calls interrupt( ) on this thread, a flag is set to indicate that the thread has been interrupted. However, _**this flag is cleared when the exception is caught**_, so isInterrupted( ) will always be false inside the catch clause. The flag is used for other situations where a thread may examine its interrupted state apart from the exception.
+
+
+
 
 
 
