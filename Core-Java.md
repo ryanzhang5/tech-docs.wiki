@@ -154,12 +154,12 @@ A task can become blocked for the following reasons:
 
 ### Terminating task
 
-public static native void sleep(long millis);
+_public **static** native void sleep(long millis);_
 
-public final void join() throws InterruptedException 
+_public final void join() throws InterruptedException _
 
 
-public  void interrupt();
+_public  void interrupt()_;
 
 ***
 
@@ -173,8 +173,8 @@ If none of the previous conditions hold then this thread's interrupt status will
      
 ***
 
-public static boolean interrupted();//interrupted status cleared 
+_public **static** boolean interrupted()_;//interrupted status cleared 
 
-public boolean isInterrupted();//interruted status not clear
+_public boolean isInterrupted()_;//interruted status not clear
 
 If you call shutdownNow( ) on an Executor, it will send an interrupt( ) call to each of the threads it has started. However, there are times when you may want to only interrupt a single task. If you’re using Executors, you can hold on to the context of a task when you start it by calling submit( ) instead of execute( ). submit( ) returns a generic Future<?>, with an unspecified parameter because you won’t ever call get( ) on it—the point of holding this kind of Future is that you can call cancel( ) on it and thus use it to interrupt a particular task. If you pass true to cancel( ), it has permission to call interrupt( ) on that thread in order to stop it; thus cancel( ) is a way to interrupt individual threads started with an Executor.
