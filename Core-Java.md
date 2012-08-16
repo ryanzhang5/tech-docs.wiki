@@ -158,9 +158,9 @@ public static native void sleep(long millis);
 
 public final void join() throws InterruptedException 
 
+
 public  void interrupt();
-
-
+----if thread is blocked in an innovation of wait(),
 public static boolean interrupted();//interrupted status cleared 
 
 public boolean isInterrupted();//interruted status not clear
