@@ -178,3 +178,7 @@ If none of the previous conditions hold then this thread's interrupt status will
 **public boolean isInterrupted()**;//interruted status not clear
 
 If you call shutdownNow( ) on an Executor, it will send an interrupt( ) call to each of the threads it has started. However, there are times when you may want to only interrupt a single task. If you’re using Executors, you can hold on to the context of a task when you start it by calling submit( ) instead of execute( ). submit( ) returns a generic Future<?>, with an unspecified parameter because you won’t ever call get( ) on it—the point of holding this kind of Future is that you can call cancel( ) on it and thus use it to interrupt a particular task. If you pass true to cancel( ), it has permission to call interrupt( ) on that thread in order to stop it; thus cancel( ) is a way to interrupt individual threads started with an Executor.
+
+SleepBlock is an example of interruptible blocking, whereas IOBlocked and SynchronizedBlocked are uninterruptible blocking.
+
+_**I/O and waiting on a synchronized lock are not interruptible**_
