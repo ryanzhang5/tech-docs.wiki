@@ -160,7 +160,19 @@ public final void join() throws InterruptedException
 
 
 public  void interrupt();
-----if thread is blocked in an innovation of wait(),
+
+***
+
+If this thread is blocked in an invocation of the wait(), wait(long, int) methods of the Object class, or of the join(),join(long),join(long, int),sleep(long), or sleep(long, int), methods of this class, then its interrupt status will be cleared and it will receive an InterruptedException.
+     
+If this thread is blocked in an I/O operation upon an java.nio.channels.InterruptibleChannel then the channel will be closed, the thread's interrupt status will be set, and the thread will receive a java.nio.channels.ClosedByInterruptException.
+     
+If this thread is blocked in a java.nio.channels.Selector then the thread's interrupt status will be set and it will return immediately from the selection operation, possibly with a non-zero value, just as if the selector's wakeup method were invoked.
+     
+If none of the previous conditions hold then this thread's interrupt status will be set.
+     
+***
+
 public static boolean interrupted();//interrupted status cleared 
 
 public boolean isInterrupted();//interruted status not clear
