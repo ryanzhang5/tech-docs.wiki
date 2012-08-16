@@ -154,12 +154,12 @@ A task can become blocked for the following reasons:
 
 ### Terminating task
 
-_public **static** native void sleep(long millis);_
-
-_public final void join() throws InterruptedException _
+**public _static_ native void sleep(long millis)**
 
 
-_public  void interrupt()_;
+**public final void join() throws InterruptedException **
+
+**public  void interrupt()**;
 
 ***
 
