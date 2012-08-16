@@ -182,3 +182,9 @@ If you call shutdownNow( ) on an Executor, it will send an interrupt( ) call to 
 SleepBlock is an example of interruptible blocking, whereas IOBlocked and SynchronizedBlocked are uninterruptible blocking.
 
 _**I/O and waiting on a synchronized lock are not interruptible**_
+
+sometimes effective solution to this problem is to close the underlying resource on which the task is blocked.It’s but interesting to note that the interrupt( ) appears when you are closing the Socket but not when closing System.in.
+Fortunately, the nio classes introduced in the I/O chapter provide for more civilized interruption of I/O. Blocked nio channels automatically respond to interrupts:
+
+
+
