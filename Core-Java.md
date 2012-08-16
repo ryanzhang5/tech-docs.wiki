@@ -155,9 +155,13 @@ A task can become blocked for the following reasons:
 ### Terminating task
 
 public static native void sleep(long millis);
+
 public final void join() throws InterruptedException 
 
 public  void interrupt();
 
 
+public static boolean interrupted();//interrupted status cleared 
+
+public boolean isInterrupted();//interruted status not clear
 
