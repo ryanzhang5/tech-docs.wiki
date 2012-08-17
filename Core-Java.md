@@ -186,5 +186,6 @@ _**I/O and waiting on a synchronized lock are not interruptible**_
 sometimes effective solution to this problem is to close the underlying resource on which the task is blocked.It’s but interesting to note that the interrupt( ) appears when you are closing the Socket but not when closing System.in.
 Fortunately, the nio classes introduced in the I/O chapter provide for more civilized interruption of I/O. Blocked nio channels automatically respond to interrupts:
 
+##cooperation between tasks
 
-
+sleep( ) _**does not**_ release the object lock when it is called, and _**neither does yield( )**_. On the other hand, _**when a task enters a call to wait( ) inside a method, that thread's execution is suspended, and the lock on that object is released**_. Because wait( ) releases the lock, it means that the lock can be acquired by another task, so other synchronized methods in the (now unlocked) object can be called during a wait( ). This is essential, because those other methods are typically what cause the change that makes it interesting for the suspended task to reawaken.
