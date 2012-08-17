@@ -218,26 +218,39 @@ _**you must surround a wait( ) with a while loop that checks the condition(s) of
 
 
 
-Missed Signals
+###Missed Signals
 When two threads are coordinated using notify( )/wait( ) or notifyAll( )/wait( ), it’s possible to miss a signal. Suppose T1 is a thread that notifies T2, and that the two threads are implemented using the following (flawed) approach:
+
 T1:
 synchronized(sharedMonitor) {
+
 <setup condition for T2>
+
 sharedMonitor.notify();
+
 }
+
 T2:
 while(someCondition) {
+
 // Point 1
 synchronized(sharedMonitor) {
+
 sharedMonitor.wait();
 }
 }
 
 The <setup condition for T2> is an action to prevent T2 from calling wait( ), if it hasn’t already.
 Assume that T2 evaluates someCondition and finds it true. At Point 1, the thread scheduler might switch to T1. T1 executes its setup, and then calls notify( ). When T2 continues executing, it is too late for T2 to realize that the condition has been changed in the meantime, and it will blindly enter wait( ). The notify( ) will be missed and T2 will wait indefinitely for the signal that was already sent, producing deadlock.
-The solution is to prevent the race condition over the someCondition variable. Here is the correct approach for T2:
+The solution is to prevent the race condition over the someCondition variable. Here is the correct approach 
+
+for T2:
 synchronized(sharedMonitor) {
+
 while(someCondition)
+
 sharedMonitor.wait();
+
 }
+
 Now, if T1 executes first, when control returns back to T2 it will figure out that the condition has changed, and will not enter wait( ). Conversely, if T2 executes first, it will enter wait( ) and later be awakened by T1. Thus, the signal cannot be missed.
