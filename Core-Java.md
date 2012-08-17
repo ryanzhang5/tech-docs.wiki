@@ -247,9 +247,9 @@ The solution is to prevent the race condition over the someCondition variable. H
 for T2:
 synchronized(sharedMonitor) {
 
-while(someCondition)
+**while(someCondition)**
 
-sharedMonitor.wait();
+**sharedMonitor.wait();**
 
 }
 
