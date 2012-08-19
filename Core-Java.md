@@ -255,5 +255,5 @@ synchronized(sharedMonitor) {
 
 Now, if T1 executes first, when control returns back to T2 it will figure out that the condition has changed, and will not enter wait( ). Conversely, if T2 executes first, it will enter wait( ) and later be awakened by T1. Thus, the signal cannot be missed.
 
-you can solve task cooperation problems using a synchronized queue, java.util.concurrent.BlockingQueue interface, which has a number of standard implementations. You’ll usually use the LinkedBlockingQueue, which is an unbounded queue; the ArrayBlockingQueue has a fixed size, so you can only put so many elements in it before it blocks.and SynchronousQueue
+you can solve task cooperation problems using a synchronized queue, java.util.concurrent._**BlockingQueue **_interface, which has a number of standard implementations. You’ll usually use the _**LinkedBlockingQueue**_, which is an unbounded queue; the _**ArrayBlockingQueue**_ has a fixed size, so you can only put so many elements in it before it blocks.and _**SynchronousQueue**_
 
