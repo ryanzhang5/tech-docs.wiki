@@ -258,4 +258,4 @@ Now, if T1 executes first, when control returns back to T2 it will figure out th
 you can solve task cooperation problems using a synchronized queue, java.util.concurrent._**BlockingQueue **_interface, which has a number of standard implementations. You’ll usually use the _**LinkedBlockingQueue**_, which is an unbounded queue; the _**ArrayBlockingQueue**_ has a fixed size, so you can only put so many elements in it before it blocks.and _**SynchronousQueue**_
 
 
-[## schedule-executor](https://www.ibm.com/developerworks/cn/java/j-lo-taskschedule/)
+##[schedule-executor](https://www.ibm.com/developerworks/cn/java/j-lo-taskschedule/)
