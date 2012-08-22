@@ -1,6 +1,7 @@
 Timer
 相信大家都已经非常熟悉 java.util.Timer 了，它是最简单的一种实现任务调度的方法，下面给出一个具体的例子：
-`package com.ibm.scheduler; 
+`
+package com.ibm.scheduler; 
  import java.util.Timer; 
  import java.util.TimerTask; 
 
@@ -36,4 +37,6 @@ Timer
  execute job2 
  execute job1 
  execute job1 
- execute job2 `
+ execute job2 
+
+`
