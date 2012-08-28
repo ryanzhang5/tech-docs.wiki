@@ -112,6 +112,7 @@ Invoke this method before a sequence of channel-write or get operations, assumin
      
       out.write(buf);    // Write remaining data
       buf.rewind();      // Rewind buffer
+      buf.get(array);    //copy data into array
 
 ## Concurrency
 Thread.yield( ) is a suggestion to the thread scheduler that says, "I’ve done the important parts of my cycle and this would be a good time to switch to another task for a while." 
