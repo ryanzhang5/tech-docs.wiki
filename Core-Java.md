@@ -114,6 +114,15 @@ Invoke this method before a sequence of channel-write or get operations, assumin
       buf.rewind();      // Rewind buffer
       buf.get(array);    //copy data into array
 
+
+Direct vs. non-direct buffers
+
+
+A byte buffer is either direct or non-direct. Given a direct byte buffer, the Java virtual machine will make a best effort to perform native I/O operations directly upon it. That is, it will attempt to avoid copying the buffer's content to (or from) an intermediate buffer before (or after) each invocation of one of the underlying operating system's native I/O operations.
+A direct byte buffer may be created by invoking the allocateDirect factory method of this class. The buffers returned by this method typically have somewhat higher allocation and deallocation costs than non-direct buffers. It is therefore recommended that such buffers be used primarily for large, long-lived buffers that are subject to the underlying system's native 
+I/O operations.
+
+
 ## Concurrency
 Thread.yield( ) is a suggestion to the thread scheduler that says, "I’ve done the important parts of my cycle and this would be a good time to switch to another task for a while." 
 
