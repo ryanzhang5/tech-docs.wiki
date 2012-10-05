@@ -8,6 +8,8 @@
 
 [ejb-3.0](https://github.com/ryanzhang5/tech-docs/wiki/ejb-3.0)
 
+[encoding](https://github.com/ryanzhang5/tech-docs/wiki/Encoding)
+
 [hibernate4.1](https://github.com/ryanzhang5/tech-docs/wiki/Hibernate-4.1)
 
 [Javaee](https://github.com/ryanzhang5/tech-docs/wiki/Javaee)
@@ -17,4 +19,3 @@
 [maven3.0](https://github.com/ryanzhang5/tech-docs/wiki/maven3.0)
 
 [sping-3.1.1](https://github.com/ryanzhang5/tech-docs/wiki/spring-3.1.1)
-
