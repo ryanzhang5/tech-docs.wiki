@@ -1,0 +1,3 @@
+1)distribute session
+
+2)dispatcher , include, forward......
