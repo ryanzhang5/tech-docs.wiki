@@ -24,7 +24,7 @@ useBodyEncodingForURI="true"  we can use request.setCharacterEncoding("utf-8") t
 ----------------------------------for mysql--------------------------------------
 
 (1)hibernate
-		<property name="url" value="jdbc:mysql://localhost:3306/hduo?useUnicode=true&amp;characterEncoding=utf8" /> 
+property name="url" value="jdbc:mysql://localhost:3306/hduo?useUnicode=true&amp;characterEncoding=utf8"  
 
 (2)charset and collation of table and row should be utf8 and utf8_bin
 
