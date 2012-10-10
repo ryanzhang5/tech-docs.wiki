@@ -1,4 +1,4 @@
-## [Topics](https://github.com/ryanzhang5/tech-docs/wiki/Topis)
+## [QUESTIONS](https://github.com/ryanzhang5/tech-docs/wiki/Topis)
 
 [about git](https://github.com/ryanzhang5/tech-docs/wiki/about-git)
 
