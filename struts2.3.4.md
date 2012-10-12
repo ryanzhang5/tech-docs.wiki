@@ -28,11 +28,10 @@
 	</bean>
 
 4)struts.xml
->
+
 <package name="default" namespace="/" extends="struts-default">
  
-		<action name="userAction" 
-			class="com.mkyong.user.action.UserAction" >
+		<action name="userAction" class="com.mkyong.user.action.UserAction" >
 			<result name="success">pages/user.jsp</result>
 		</action>
  
