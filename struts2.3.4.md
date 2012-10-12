@@ -28,7 +28,7 @@
 	</bean>
 
 4)struts.xml
-`
+>
 <package name="default" namespace="/" extends="struts-default">
  
 		<action name="userAction" 
@@ -41,5 +41,5 @@
 			<result name="success">pages/user.jsp</result>
 		</action>
  
-	</package>`
+	</package>
  
