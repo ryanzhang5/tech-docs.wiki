@@ -1,4 +1,4 @@
-> 1)To integrate Struts 2 and Spring, get and include the “struts2-spring-plugin-xxx.jar” library into your project classpath.
+ 1)To integrate Struts 2 and Spring, get and include the “struts2-spring-plugin-xxx.jar” library into your project classpath.
 
 2)web.xml
 
@@ -23,9 +23,9 @@
 
 3)Register all the Spring’s Beans in the applicationContext.xml file, the Spring listener will locate this xml file automatically.
 
->  <bean id="userSpringAction" class="com.mkyong.user.action.UserSpringAction">
+>     <bean id="userSpringAction" class="com.mkyong.user.action.UserSpringAction">
 >  		<property name="userBo" ref="userBo" />	
->  </bean>
+>      </bean>
 
 4)struts.xml
 
