@@ -1,4 +1,4 @@
- 1)To integrate Struts 2 and Spring, get and include the **struts2-spring-plugin-xxx.jar** library into your project classpath.
+ 1)To integrate Struts 2 and Spring, get and include the **_struts2-spring-plugin-xxx.jar_** library into your project classpath.
 
 2)web.xml
 
