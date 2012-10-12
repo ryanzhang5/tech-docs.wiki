@@ -2,23 +2,23 @@
 
 2)web.xml
 
-<filter>
-	<filter-name>struts2</filter-name>
-	<filter-class>
-         org.apache.struts2.dispatcher.ng.filter.StrutsPrepareAndExecuteFilter
-        </filter-class>
-  </filter>
- 
-  <filter-mapping>
-	<filter-name>struts2</filter-name>
-	<url-pattern>/*</url-pattern>
-  </filter-mapping>
- 
-  <listener>
-    <listener-class>
-      org.springframework.web.context.ContextLoaderListener
-    </listener-class>
-  </listener>
+> <filter>
+> 	<filter-name>struts2</filter-name>
+> 	<filter-class>
+>          org.apache.struts2.dispatcher.ng.filter.StrutsPrepareAndExecuteFilter
+>         </filter-class>
+>   </filter>
+>  
+>   <filter-mapping>
+> 	<filter-name>struts2</filter-name>
+> 	<url-pattern>/*</url-pattern>
+>   </filter-mapping>
+>  
+>   <listener>
+>     <listener-class>
+>       org.springframework.web.context.ContextLoaderListener
+>     </listener-class>
+>   </listener>
 
 
 3)Register all the Spring’s Beans in the applicationContext.xml file, the Spring listener will locate this xml file automatically.
