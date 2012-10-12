@@ -40,5 +40,5 @@
 > 			<result name="success">pages/user.jsp</result>
 > 		</action>
 >  
-> 	</package>
+>      </package>
  
