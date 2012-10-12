@@ -23,9 +23,9 @@
 
 3)Register all the Spring’s Beans in the applicationContext.xml file, the Spring listener will locate this xml file automatically.
 
-<bean id="userSpringAction" class="com.mkyong.user.action.UserSpringAction">
-		<property name="userBo" ref="userBo" />	
-	</bean>
+>  <bean id="userSpringAction" class="com.mkyong.user.action.UserSpringAction">
+>  		<property name="userBo" ref="userBo" />	
+>  </bean>
 
 4)struts.xml
 
