@@ -112,10 +112,12 @@ We get n+1 queries in total if we have n Teams,the first query is to get all tea
 		}
 
 Hibernate: select team0_.id as id1_, team0_.name as name1_ from Team team0_
-Hibernate: select players0_.team_id as team3_1_1_, players0_.id as id1_, players0_.id as id2_0_, players0_.name as name2_0_, playe
-rs0_.team_id as team3_2_0_ from Player players0_ where players0_.team_id=?
-Hibernate: select players0_.team_id as team3_1_1_, players0_.id as id1_, players0_.id as id2_0_, players0_.name as name2_0_, playe
-rs0_.team_id as team3_2_0_ from Player players0_ where players0_.team_id=?
+Hibernate: select players0_.team_id as team3_1_1_, players0_.id as id1_, players0_.id 
+as id2_0_, players0_.name as name2_0_, players0_.team_id as team3_2_0_ from Player players0_ 
+where players0_.team_id=?
+Hibernate: select players0_.team_id as team3_1_1_, players0_.id as id1_, players0_.id 
+as id2_0_, players0_.name as name2_0_, players0_.team_id as team3_2_0_ from Player players0_ 
+where players0_.team_id=?
 
 
 ```
