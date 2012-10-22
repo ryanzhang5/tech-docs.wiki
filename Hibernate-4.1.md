@@ -112,16 +112,20 @@ One way to improve this is to define that Hibernate loads the chapters in batche
 
 
 Annotations
-`OneToMany(cascade = CascadeType.ALL) <br>JoinColumn(nullable = false) 
-@BatchSize(size = 4) 
-private Set<Chapter> chapters = new HashSet<Chapter>(); 
-`
+```
+    OneToMany(cascade = CascadeType.ALL) 
+    @JoinColumn(nullable = false) 
+    @BatchSize(size = 4) 
+    private Set<Chapter> chapters = new HashSet<Chapter>(); 
+```
 XML
 
-`<set name="chapters" batch-size="4">
-  <key column="book_id"></key>
-  <one-to-many/>  
-</set> `
+```
+    <set name="chapters" batch-size="4">
+      <key column="book_id"></key>
+      <one-to-many/>  
+    </set> 
+```
 
 When iterating through 10 books, Hibernate will load the chapters for the first four, the next four and the last two books together in a single query. This is possible because the java.util.List returned by Hibernate is bewitched. Take the sample code of this chapter and play around with the batchsize in the method efficientBatchSizeForRelation in the class PerformanceTest.
 
@@ -130,20 +134,14 @@ The best size of the batch size is the number of entries you print normally on t
 
 It is possible to set a default for all relations in the Hibernate configuration.
 
-`<property name="default_batch_fetch_size">4</property>`
+```
+    <property name="default_batch_fetch_size">4</property>
+````
 
 ## hibernate.jdbc.fetch_size	
 A non-zero value determines the JDBC fetch size (calls Statement.setFetchSize()).
 ## hibernate.jdbc.batch_size	
 A non-zero value enables use of JDBC2 batch updates by Hibernate. e.g. recommended values between 5 and 30
-
-
-
-
-
-
-
-
 
 # Fetching Strategies
 There are four fetching strategies
@@ -159,8 +157,7 @@ Fetching Strategies Examples
 Here's a "one-to-many relationship" example for the fetching strategies demonstration. A stock is belong to many stock daily records.
 
 Example to declare fetch strategies in XML file
-
-...
+```
 <hibernate-mapping>
     <class name="com.mkyong.common.Stock" table="stock">
         <set name="stockDailyRecords"  cascade="all" inverse="true" 
@@ -172,9 +169,10 @@ Example to declare fetch strategies in XML file
         </set>
     </class>
 </hibernate-mapping>
+```
 Example to declare fetch strategies in annotation
 
-...
+```
 @Entity
 @Table(name = "stock", catalog = "mkyong")
 public class Stock implements Serializable{
@@ -188,6 +186,7 @@ public class Stock implements Serializable{
 	}
 ...
 }
+```
 Let explore how fetch strategies affect the Hibernate generated SQL statement.
 
 ## Fetch="Select" Or @Fetch(FetchMode.SELECT)
