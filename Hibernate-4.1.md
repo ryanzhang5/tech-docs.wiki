@@ -94,16 +94,16 @@ Persist the given transient instance, first assigning a generated identifier. (O
 ## performance
 
 The following code printing the books will create one SQL query per book to initialize the chapters. We get 1+n queries in total. One for the books and n for the chapters, if we have n books.
-
-for (Book book : books) { 
-int totalLength = 0; 
-for (Chapter chapter : book.getChapters()) { 
-totalLength += (chapter.getContent() != null ? 
-chapter.getContent().length() : 0); 
-} 
-log.info("Length of all chapters: " + totalLength); 
-} 
-
+```
+    for (Book book : books) { 
+    int totalLength = 0; 
+    for (Chapter chapter : book.getChapters()) { 
+    totalLength += (chapter.getContent() != null ? 
+    chapter.getContent().length() : 0); 
+    } 
+    log.info("Length of all chapters: " + totalLength); 
+    } 
+```
 
 Solution
 
