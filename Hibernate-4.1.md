@@ -70,17 +70,25 @@ Persist the given transient instance, first assigning a generated identifier. (O
           this will work, because now team keeps relation now
 
 
-```
+
+         @OneToMany(fetch=FetchType.LAZY,cascade=CascadeType.ALL,mappedBy="team"
+         @JoinColumn(name="team_id")
+         public Set<Player> getPlayers() {
+             return players;
+         }
+
+        mappedBy is same as inverse="true", @JoinColumn(name="team_id") is same as inverse="false",if we    
+have both of them, we will get error as below:
+ testInsert(org.hibernate.hduo.HibernateTest): Associations marked as mappedBy must not define database mappings like @JoinTabler @JoinColumn: org.hibernate.hduo.Team.players
 
 
+        @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+        @JoinColumn(name = "team_id")
+        public Team getTeam() {
+	    return team;
+	}
 ```
-    @OneToMany(fetch=FetchType.LAZY,cascade=CascadeType.ALL,mappedBy="team"
-    @JoinColumn(name="team_id")
-    public Set<Player> getPlayers() {
-     return players;
-    }
-```
-_**mappedBy is same as inverse="true", we must define @JoinColumn(name="team_id") if we don't have mappedBy**_**
+
 
 ## performance
 
