@@ -8,6 +8,24 @@ public Serializable save(Object object);
 Persist the given transient instance, first assigning a generated identifier. (Or using the current value of the identifier property if the assigned generator is used.) This operation cascades to associated instances if the association is mapped with cascade="save-update"
 
 ## inverse
+
+
+```
+     <set name="players" cascade="all" lazy="true" inverse="false">
+          <key column="team_id"></key>
+           <one-to-many class="org.hibernate.hduo.Player" />
+     </set>
+
+
+
+```
+
+
+
+
+
+
+
 ```
     @OneToMany(fetch=FetchType.LAZY,cascade=CascadeType.ALL,mappedBy="team"
     @JoinColumn(name="team_id")
