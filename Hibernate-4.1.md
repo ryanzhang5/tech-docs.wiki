@@ -49,7 +49,6 @@ Persist the given transient instance, first assigning a generated identifier. (O
     this will work because player keeps the relation, of course from many-to-one side, cascade should be "all"
 
 
-```
 
    3,
 
@@ -71,10 +70,10 @@ Persist the given transient instance, first assigning a generated identifier. (O
 		team.getPlayers().add(p2);
 		session.save(team);
   
-   this will work, because now team keeps relation now
+          this will work, because now team keeps relation now
 
 
-
+```
 
 
 ```
