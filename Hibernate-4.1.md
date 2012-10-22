@@ -46,7 +46,7 @@ Persist the given transient instance, first assigning a generated identifier. (O
     session.save(p1);
     session.save(p2);
  
-    this is work because player keeps the relation, of course from many-to-one side, cascade should be "all"
+    this will work because player keeps the relation, of course from many-to-one side, cascade should be "all"
 
 
 ```
