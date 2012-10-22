@@ -77,9 +77,10 @@ Persist the given transient instance, first assigning a generated identifier. (O
              return players;
          }
 
-        mappedBy is same as inverse="true", @JoinColumn(name="team_id") is same as inverse="false",if we    
-have both of them, we will get error as below:
- testInsert(org.hibernate.hduo.HibernateTest): Associations marked as mappedBy must not define database mappings like @JoinTabler @JoinColumn: org.hibernate.hduo.Team.players
+     mappedBy is same as inverse="true", @JoinColumn(name="team_id") is same as inverse="false",if we    
+     have both of them, we will get error as below:
+     testInsert(org.hibernate.hduo.HibernateTest): Associations marked as mappedBy must not define database
+     mappings like @JoinTabler @JoinColumn: org.hibernate.hduo.Team.players
 
 
         @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
