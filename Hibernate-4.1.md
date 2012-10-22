@@ -20,6 +20,15 @@ Persist the given transient instance, first assigning a generated identifier. (O
 			lazy="false" cascade="all" />
 
 
+     Team team = new Team("team1"); 
+     Player p1 = new Player("p1"); Player
+     p2 = new Player("p2");
+     team.getPlayers().add(p1); 
+     team.getPlayers().add(p2);
+     session.save(team);
+
+     team_id will be null, because player not team will maintain the relation
+
 
 
 
