@@ -9,7 +9,7 @@ Persist the given transient instance, first assigning a generated identifier. (O
 
 ## inverse
 ```
-     @OneToMany(fetch=FetchType.LAZY,cascade=CascadeType.ALL,mappedBy="team")
+   @OneToMany(fetch=FetchType.LAZY,cascade=CascadeType.ALL,mappedBy="team")
 	@JoinColumn(name="team_id")
 	public Set<Player> getPlayers() {
 		return players;
