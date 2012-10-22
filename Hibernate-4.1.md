@@ -11,7 +11,8 @@ Persist the given transient instance, first assigning a generated identifier. (O
 
 
 ```
-     <set name="players" cascade="all" lazy="true" ___inverse="true"___>
+    1,
+     <set name="players" cascade="all" lazy="true" inverse="true">
           <key column="team_id"></key>
            <one-to-many class="org.hibernate.hduo.Player" />
      </set>
@@ -29,7 +30,23 @@ Persist the given transient instance, first assigning a generated identifier. (O
 
      team_id will be null, because player not team will maintain the relation
 
-
+    2,
+     <set name="players" cascade="all" lazy="true" inverse="true"> 
+     <key  column="team_id"> </key> 
+     <one-to-many  class="org.hibernate.hduo.Player" /> 
+     </set>
+ 
+    <many-to-one name="team" column="team_id"  class="org.hibernate.hduo.Team" lazy="false" cascade="all" />
+ 
+    Team team = new Team("team1"); 
+    Player p1 = new Player("p1"); 
+    Player p2 = new Player("p2");
+    p1.setTeam(team);
+    p2.setTeam(team);
+    session.save(p1);
+    session.save(p2);
+ 
+    this is work because player keeps the relation, of course from many-to-one side, cascade should be "all"
 
 
 ```
