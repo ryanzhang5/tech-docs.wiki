@@ -11,10 +11,15 @@ Persist the given transient instance, first assigning a generated identifier. (O
 
 
 ```
-     <set name="players" cascade="all" lazy="true" inverse="false">
+     <set name="players" cascade="all" lazy="true" inverse="true">
           <key column="team_id"></key>
            <one-to-many class="org.hibernate.hduo.Player" />
      </set>
+     
+    <many-to-one name="team" column="team_id" class="org.hibernate.hduo.Team"
+			lazy="false" cascade="all" />
+
+
 
 
 
