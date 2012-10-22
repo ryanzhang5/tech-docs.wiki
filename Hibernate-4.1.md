@@ -51,7 +51,6 @@ Persist the given transient instance, first assigning a generated identifier. (O
 
 
    3,
-
      <set name="players" cascade="all" lazy="true" inverse="false">
      <key column="team_id"></key>
      <one-to-many class="org.hibernate.hduo.Player" />
@@ -60,9 +59,7 @@ Persist the given transient instance, first assigning a generated identifier. (O
      <many-to-one name="team" column="team_id" class="org.hibernate.hduo.Team"
 		lazy="false" cascade="all" />
 
-    
-
-
+ 
                 Team team = new Team("team11");
 		Player p1 = new Player("p11");
 		Player p2 = new Player("p22");
