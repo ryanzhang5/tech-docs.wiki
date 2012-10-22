@@ -67,7 +67,15 @@ Persist the given transient instance, first assigning a generated identifier. (O
 		team.getPlayers().add(p2);
 		session.save(team);
   
-          this will work, because now team keeps relation now
+          this will work, because now team keeps relation now.and we will get additional update command
+
+    Hibernate: insert into Team (name) values (?)
+    Hibernate: insert into Player (name, team_id) values (?, ?)
+    Hibernate: insert into Player (name, team_id) values (?, ?)
+    Hibernate: insert into Player (name, team_id) values (?, ?)
+    Hibernate: update Player set team_id=? where id=?
+    Hibernate: update Player set team_id=? where id=?
+    Hibernate: update Player set team_id=? where id=?
 
 
 
