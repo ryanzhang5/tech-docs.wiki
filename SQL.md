@@ -3,15 +3,15 @@ when a query is submitted to the database, it is executed in the following order
 
 _**1 FROM clause**_
 
-2 WHERE clause
+_**2 WHERE clause**_
 
-3 GROUP BY clause
+_**3 GROUP BY clause**_
 
-4 HAVING clause
+_**4 HAVING clause**_
 
-5 SELECT clause
+**_5 SELECT clause_**
 
-6 ORDER BY clause
+_**6 ORDER BY clause**_
 
 So why is it important to understand this?
 When a query is executed,
