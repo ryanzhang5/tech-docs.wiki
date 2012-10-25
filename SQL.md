@@ -1,17 +1,17 @@
 ## SQL execute order
 when a query is submitted to the database, it is executed in the following order:
 
-**1 FROM clause**
+_**1 FROM clause**_
 
-2,_WHERE clause_
+2 WHERE clause
 
-3,_GROUP BY clause_
+3 GROUP BY clause
 
-4,_HAVING clause_
+4 HAVING clause
 
-5,_SELECT clause_
+5 SELECT clause
 
-6,_ORDER BY clause_
+6 ORDER BY clause
 
 So why is it important to understand this?
 When a query is executed,
