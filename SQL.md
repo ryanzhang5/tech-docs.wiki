@@ -50,6 +50,8 @@ having clause working against every group
 
 3, JOIN
 
+refer http://www.codinghorror.com/blog/2007/10/a-visual-explanation-of-sql-joins.html
+
 Suppose you have two Tables, with a single column each, and data as follows:
 ```
 A    B
