@@ -51,11 +51,12 @@ having clause working against every group
 3, JOIN
 
 Suppose you have two Tables, with a single column each, and data as follows:
-
+```
 A    B
 -    -
 1    3
 2    4
 3    5
 4    6
+```
 
