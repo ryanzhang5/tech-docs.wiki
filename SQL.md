@@ -1,7 +1,7 @@
 ## SQL execute order
 when a query is submitted to the database, it is executed in the following order:
 
-1,_FROM clause_
+1,**FROM clause**
 
 2,_WHERE clause_
 
