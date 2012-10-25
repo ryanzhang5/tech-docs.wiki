@@ -1,10 +1,15 @@
 ## SQL execute order
 when a query is submitted to the database, it is executed in the following order:
 1,FROM clause
+
 2,WHERE clause
+
 3,GROUP BY clause
+
 4,HAVING clause
+
 5,SELECT clause
+
 6,ORDER BY clause
 
 So why is it important to understand this?
