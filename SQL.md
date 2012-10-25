@@ -23,9 +23,7 @@ As soon as it is completed, the columns mentioned are selected from the correspo
 And finally sorted using ORDER BY clause.
 So when a query is written it should be verified based on this order, otherwise it will lead wrong resultsets.
 
-
-
-1,Grouping
+2,Grouping
 ```
 select <column(s)>
 from <table(s)>
@@ -47,3 +45,17 @@ A query containing a group by clause is processed in the following way:
 
 having clause working against every group
 ```
+
+
+
+3, JOIN
+
+Suppose you have two Tables, with a single column each, and data as follows:
+
+A    B
+-    -
+1    3
+2    4
+3    5
+4    6
+
