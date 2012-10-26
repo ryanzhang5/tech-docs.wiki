@@ -18,6 +18,7 @@ As compared to executing SQL statements directly, prepared statements offer two 
 [2]Prepared statements are resilient against SQL injection, because parameter values, which are transmitted later using a different protocol, need not be correctly escaped. If the original statement template is not derived from external input, SQL injection cannot occur.
 
 _**On the other hand, if a query is executed only once, server-side prepared statements can be slower because of the additional round-trip to the server.**_
+
 A stored procedure, which is also precompiled and stored on the server for later execution, has similar advantages
 
 
