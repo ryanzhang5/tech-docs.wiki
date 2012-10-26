@@ -1,13 +1,20 @@
 ## Prepared statement
 a prepared statement or parameterized statement is a feature used to execute the same or similar database statements repeatedly with high efficiency. Typically used with SQL statements such as queries or updates, the prepared statement takes the form of a template into which certain constant values are substituted during each execution.
+
 The typical workflow of using a prepared statement is as follows:
+
 _**Prepare:**_ The statement template is created by the application and sent to the database management system (DBMS). Certain values are left unspecified, called parameters, placeholders or bind variables (labelled "?" below):
+
 INSERT INTO PRODUCT (name, price) VALUES (?, ?)
+
 _**The DBMS parses, compiles, and performs query optimization on the statement template, and stores the result without executing it.**_
+
 _**Execute:**_ At a later time, the application supplies (or binds) values for the parameters, and the DBMS executes the statement (possibly returning a result). The application may execute the statement as many times as it wants with different values. 
 
 As compared to executing SQL statements directly, prepared statements offer two main advantages:
+
 [1]The overhead of compiling and optimizing the statement is incurred only once, although the statement is executed multiple times. Not all optimization can be performed at the time the prepared statement is compiled, for two reasons: the best plan may depend on the specific values of the parameters, and the best plan may change as tables and indexes change over time.
+
 [2]Prepared statements are resilient against SQL injection, because parameter values, which are transmitted later using a different protocol, need not be correctly escaped. If the original statement template is not derived from external input, SQL injection cannot occur.
 
 _**On the other hand, if a query is executed only once, server-side prepared statements can be slower because of the additional round-trip to the server.**_
