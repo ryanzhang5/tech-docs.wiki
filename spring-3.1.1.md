@@ -104,12 +104,19 @@ method invocation getting a chance to execute.
 
 ## Advisor
 
-In Spring, an Advisor is an aspect that contains just a single advice object associated with a pointcut
-expression.
-Apart from the special case of introductions, any advisor can be used with any advice.
-org.springframework.aop.support.**DefaultPointcutAdvisor** is the most commonly
-used advisor class. For example, it can be used with a MethodInterceptor, BeforeAdvice or
-ThrowsAdvice.
+An advisor is like a small self-contained aspect that has a single piece
+of advice. The advice itself is represented by a bean, and must implement one of the advice interfaces
+described in the section called "Advice types in Spring". For example, it can be used with a MethodInterceptor, BeforeAdvice or ThrowsAdvice.
+
+```
+<bean id="helloWorldAdvice" class="coreservlets.helloworld.HelloWorldAdvice" />
+
+	<aop:config>
+		<aop:pointcut id="customerQueryPointcut" expression="target(coreservlets.CustomerQuery)" />
+		<aop:advisor advice-ref="helloWorldAdvice" pointcut-ref="customerQueryPointcut" />
+	</aop:config>
+
+```
 
 ## Propagation
 
