@@ -19,12 +19,12 @@ According to the World Wide Web Consortium (W3C) XML Schema Recommendation, XML 
 Example
 The following example shows the use of the xsi:noNamespaceSchemaLocation attribute on an instance document that contains unqualified elements.
 
-`<person xmlns:xsi= "http://www.w3.org/2001/XMLSchema-instance"
+```<person xmlns:xsi= "http://www.w3.org/2001/XMLSchema-instance"
    xsi:noNamespaceSchemaLocation="http://adventure-works.com/schemas/person.xsd">
    <name>John</name>
    <height>59</height>
 </person>
-`
+```
 
 
 
@@ -105,8 +105,8 @@ method invocation getting a chance to execute.
 ## Advisor
 
 An advisor is like a small self-contained aspect that has a single piece
-of advice. The advice itself is represented by a bean, and must implement one of the advice interfaces
-described in the section called "Advice types in Spring". For example, it can be used with a MethodInterceptor, BeforeAdvice or ThrowsAdvice.
+of advice._** The advice itself is represented by a bean, and must implement one of the advice interfaces**_
+_**described in the section called "Advice types in Spring"**_. For example, it can be used with a MethodInterceptor, BeforeAdvice or ThrowsAdvice.
 
 ```
 <bean id="helloWorldAdvice" class="coreservlets.helloworld.HelloWorldAdvice" />
@@ -118,6 +118,24 @@ described in the section called "Advice types in Spring". For example, it can be
 
 ```
 
+##Advice types in Spring
+
+1.Interception around advice
+
+```
+public interface MethodInterceptor extends Interceptor {
+Object invoke(MethodInvocation invocation) throws Throwable;
+}
+
+public class DebugInterceptor implements MethodInterceptor {
+public Object invoke(MethodInvocation invocation) throws Throwable {
+System.out.println("Before: invocation=[" + invocation + "]");
+Object rval = invocation.proceed();
+System.out.println("Invocation returned");
+return rval;
+}
+}
+```
 ## Propagation
 
 REQUIRED(TransactionDefinition.PROPAGATION_REQUIRED)
