@@ -136,6 +136,22 @@ return rval;
 }
 }
 ```
+
+2.Before advice
+```
+public interface MethodBeforeAdvice extends BeforeAdvice {
+void before(Method m, Object[] args, Object target) throws Throwable;
+}
+```
+3.After Returning advice
+```
+public interface AfterReturningAdvice extends Advice {
+void afterReturning(Object returnValue, Method m, Object[] args, Object target)
+throws Throwable;
+}
+
+```
+
 ## Propagation
 
 REQUIRED(TransactionDefinition.PROPAGATION_REQUIRED)
