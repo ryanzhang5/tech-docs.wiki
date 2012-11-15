@@ -107,6 +107,18 @@ method invocation getting a chance to execute.
 execution(modifiers-pattern? ret-type-pattern declaring-type-pattern? name-pattern(param-pattern) throws-pattern?)
 ```
 
+All parts except the _**returning type pattern**_ , **_name pattern_**, and _**parameters pattern**_ are optional. 
+The returning type pattern determines what the return type of the method must be in order for a join point to be matched. Most frequently you will use * as the returning type pattern, which matches any return type. A fully-qualified type name will match only when the method returns the given type. 
+
+The name pattern matches the method name. You can use the * wildcard as all or part of a name pattern. 
+
+The parameters pattern is slightly more complex: 
+1. () matches a method that takes no parameters
+2. (..) matches any number of parameters (zero or more). 
+3. (*) matches a method taking one parameter of any type, (*,String) matches a method taking two
+parameters, the first can be of any type, the second must be a String.
+
+
 ## Advisor
 
 An advisor is like a small self-contained aspect that has a single piece
