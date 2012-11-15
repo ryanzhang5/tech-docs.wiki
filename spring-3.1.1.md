@@ -143,6 +143,11 @@ execution(* com.xyz.service..*.*(..))
 ```
 
 
+Any advice method may declare as its first parameter, a parameter of type _**org.aspectj.lang.JoinPoint**_
+
+_**around advice**_ is required to declare a first parameter of type _**ProceedingJoinPoint**_, which is a subclass of JoinPoint.
+
+
 ## Advisor
 
 An advisor is like a small self-contained aspect that has a single piece
