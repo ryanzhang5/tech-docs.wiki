@@ -121,6 +121,28 @@ The parameters pattern is slightly more complex:
 parameters, the first can be of any type, the second must be a String.
 
 
+1) the execution of any public method:
+```
+execution(public * *(..))
+```
+2) the execution of any method with a name beginning with "set":
+```
+execution(* set*(..))
+```
+3) the execution of any method defined by the AccountService interface:
+```
+execution(* com.xyz.service.AccountService.*(..))
+```
+4) the execution of any method defined in the service package:
+```
+execution(* com.xyz.service.*.*(..))
+```
+5) the execution of any method defined in the service package or a sub-package:
+```
+execution(* com.xyz.service..*.*(..))
+```
+
+
 ## Advisor
 
 An advisor is like a small self-contained aspect that has a single piece
