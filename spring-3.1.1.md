@@ -102,6 +102,11 @@ method invocation getting a chance to execute.
 
 [Aop Mechanism](https://github.com/ryanzhang5/multi-test/wiki/AOP-Mechanism)
 
+##Pointcut Expressions
+```
+execution(modifiers-pattern? ret-type-pattern declaring-type-pattern? name-pattern(param-pattern) throws-pattern?)
+```
+
 ## Advisor
 
 An advisor is like a small self-contained aspect that has a single piece
