@@ -1,6 +1,7 @@
 把这几天对aop入参的心得记录一下，备查
 抽了点时间简单分析了一下spring aop的入参
 　　使用示例
+```
                     /.......
                     public class SpringAopAdvice{
                              @Before("args(name,age,...)", argNames="name,age")
@@ -19,6 +20,7 @@
                  main(){
                 service("username", 25);
                  }
+```
 两个poincut都可以拦截到，根据java编译后的class，反射是无法获取到参数名的，而spring这个入参是乍实现，这个是正是去研究spring实现的源动力啦
 下面是个人通过源码分析总结：
 第一种： @Before("args(name,age,...)", argNames="name,age")，其实spring利用aspectj来处理，把args(name,age)与argNames=name,age做一个参数排序，
