@@ -44,6 +44,14 @@ To make Log4j work ,all you need to do is put commons-logging.jar and log4j.jar 
 it with a configuration file (log4j.properties or log4j.xml)
 
 ## AOP
+_**note:**_
+Due to the proxy-based nature of Spring's AOP framework, protected methods are by
+definition not intercepted, neither for JDK proxies (where this isn't applicable) nor for CGLIB
+proxies (where this is technically possible but not recommendable for AOP purposes). As a
+consequence, any given pointcut will be matched against public methods only!
+If your interception needs include protected/private methods or even constructors, consider
+the use of Spring-driven native AspectJ weaving instead of Spring's proxy-based AOP
+framework.
 
 public class SimplePojo implements Pojo {
 
