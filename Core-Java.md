@@ -4,6 +4,26 @@
 
 (2)normal field and normal block,  super class first, then sub class
 
+## Pitfall: "overriding" private methods
+```
+package polymorphism;
+import static net.mindview.util.Print.*;
+public class PrivateOverride {
+private void f() { print("private f()"); }
+public static void main(String[] args) {
+PrivateOverride po = new Derived();
+po.f();
+}
+}
+class Derived extends PrivateOverride {
+public void f() { print("public f()"); }
+} /* Output:
+private f()
+```
+You might reasonably expect the output to be "public f( )", but a private method is automatically final, and is also hidden from the derived class. So Derived’s f( ) in this case is a brand new method; it’s not even overloaded, since the base-class version of f( ) isn’t visible in Derived.
+
+The result of this is that only non-private methods may be overridden, but you should watch out for the appearance of overriding private methods, which generates no compiler warnings, but doesn’t do what you might expect.
+
 ## java and javac
 
 javac org/hibernate/annota/RyanTest.java
