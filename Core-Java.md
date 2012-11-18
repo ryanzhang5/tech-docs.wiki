@@ -1,4 +1,4 @@
-# initialization order
+## initialization order
 
 (1)static field and static block , super class first, then sub class
 
