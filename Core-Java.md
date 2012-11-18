@@ -1,3 +1,7 @@
+#initialization order
+(1)static field and static block , super class first, then sub class
+(2)normal field and normal block,  super class first, then sub class
+
 ## java and javac
 
 javac org/hibernate/annota/RyanTest.java
