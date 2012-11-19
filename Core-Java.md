@@ -4,6 +4,20 @@
 
 (2)normal field and normal block,  super class first, then sub class
 
+
+the order of constructor calls for a complex object is as follows:
+
+
+1.The base-class constructor is called. This step is repeated recursively such that the root of the hierarchy is constructed first, followed by the next-derived class, etc., until the most-derived class is reached.
+
+2.Member initializers are called in the order of declaration.
+
+3.The body of the derived-class constructor is called.
+
+
+Then when you’re in the derived-class constructor, all the members you can access in the base class have been initialized
+
+
 ## Pitfall: "overriding" private methods
 ```
 package polymorphism;
