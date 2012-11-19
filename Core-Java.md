@@ -49,7 +49,7 @@ _**Constructors are actually static methods, but the static declaration is impli
 ## Behavior of polymorphic methods inside constructors
 
 If you call a dynamically-bound method inside a constructor, the overridden definition for that method is used. 
-refer https://github.com/ryanzhang5/multi-test/blob/master/my-test/src/main/java/thinking/polymorphism/PolyConstructors.java
+[PolyConstructors.java](https://github.com/ryanzhang5/multi-test/blob/master/my-test/src/main/java/thinking/polymorphism/PolyConstructors.java)
 The actual process of initialization is:
 
 1.The storage allocated for the object is initialized to binary zero before anything else happens.
