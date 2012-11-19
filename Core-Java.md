@@ -22,7 +22,10 @@ private f()
 ```
 You might reasonably expect the output to be "public f( )", but a private method is automatically final, and is also hidden from the derived class. So Derived’s f( ) in this case is a brand new method; it’s not even overloaded, since the base-class version of f( ) isn’t visible in Derived.
 
-The result of this is that only non-private methods may be overridden, but you should watch out for the appearance of overriding private methods, which generates no compiler warnings, but doesn’t do what you might expect.
+The result of this is that only _**non-private methods may be overridde**_n, but you should watch out for the appearance of overriding private methods, which generates no compiler warnings, but doesn’t do what you might expect.
+
+## Pitfall: fields and static methods
+_**only ordinary method calls can be polymorphic**_. fields and static methods not support polymorphism
 
 ## java and javac
 
