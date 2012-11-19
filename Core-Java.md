@@ -27,6 +27,10 @@ The result of this is that only _**non-private methods may be overridde**_n, but
 ## Pitfall: fields and static methods
 _**only ordinary method calls can be polymorphic**_. fields and static methods not support polymorphism
 
+
+## Constructors and polymorphism
+
+_**Constructors are actually static methods, but the static declaration is implicit, you can not explicitly declare static constructor**_
 ## java and javac
 
 javac org/hibernate/annota/RyanTest.java
