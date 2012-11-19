@@ -45,6 +45,21 @@ _**only ordinary method calls can be polymorphic**_. fields and static methods n
 ## Constructors and polymorphism
 
 _**Constructors are actually static methods, but the static declaration is implicit, you can not explicitly declare static constructor**_
+
+## Behavior of polymorphic methods inside constructors
+
+If you call a dynamically-bound method inside a constructor, the overridden definition for that method is used. 
+refer https://github.com/ryanzhang5/multi-test/blob/master/my-test/src/main/java/thinking/polymorphism/PolyConstructors.java
+The actual process of initialization is:
+
+1.The storage allocated for the object is initialized to binary zero before anything else happens.
+
+2.The base-class constructors are called as described previously. At this point, the overridden draw( ) method is called, which discovers a radius value of zero, due to Step 1.
+
+3.Member initializers are called in the order of declaration.
+
+4.The body of the derived-class constructor is called.
+
 ## java and javac
 
 javac org/hibernate/annota/RyanTest.java
