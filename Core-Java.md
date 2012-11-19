@@ -41,7 +41,9 @@ The result of this is that only _**non-private methods may be overridde**_n, but
 ## Pitfall: fields and static methods
 _**only ordinary method calls can be polymorphic**_. fields and static methods not support polymorphism
 
+[FieldAccess.java](https://github.com/ryanzhang5/multi-test/blob/master/my-test/src/main/java/thinking/polymorphism/FieldAccess.java)
 
+[StaticPolymorphism.java](https://github.com/ryanzhang5/multi-test/blob/master/my-test/src/main/java/thinking/polymorphism/StaticPolymorphism.java)
 ## Constructors and polymorphism
 
 _**Constructors are actually static methods, but the static declaration is implicit, you can not explicitly declare static constructor**_
@@ -49,7 +51,9 @@ _**Constructors are actually static methods, but the static declaration is impli
 ## Behavior of polymorphic methods inside constructors
 
 If you call a dynamically-bound method inside a constructor, the overridden definition for that method is used. 
+
 [PolyConstructors.java](https://github.com/ryanzhang5/multi-test/blob/master/my-test/src/main/java/thinking/polymorphism/PolyConstructors.java)
+
 The actual process of initialization is:
 
 1.The storage allocated for the object is initialized to binary zero before anything else happens.
