@@ -1,6 +1,7 @@
 [refer](http://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html)
 
 mvn dependency:copy-dependencies
+_**mvn dependency:help**_
 
 
 the default lifecycle has the following build phases (for a complete list of the build phases, refer to the Lifecycle Reference):
