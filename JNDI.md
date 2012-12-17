@@ -1,0 +1,1 @@
+[tutorial](http://docs.oracle.com/javase/tutorial/jndi/concepts/index.html)
