@@ -1,0 +1,1 @@
+https://sites.google.com/site/openldaptutorial/Home/openldap---beginners/what-s-needed-to-start
