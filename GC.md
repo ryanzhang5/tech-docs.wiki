@@ -1,1 +1,1 @@
-Java -Xms <initial size> -Xmx <maximum size> program
+Java -Xms (initial size) -Xmx (maximum size) program
