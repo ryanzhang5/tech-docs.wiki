@@ -46,10 +46,11 @@ A query containing a group by clause is processed in the following way:
 having clause working against every group
 ```
 
-http://zh.wikipedia.org/wiki/%E8%BF%9E%E6%8E%A5_(SQL)
+
 
 3, JOIN
-
+http://zh.wikipedia.org/wiki/%E8%BF%9E%E6%8E%A5_(SQL)
+http://blog.163.com/jxgyzhang@126/blog/static/368141532008624105456174/
 refer http://www.codinghorror.com/blog/2007/10/a-visual-explanation-of-sql-joins.html
 
 Suppose you have two Tables, with a single column each, and data as follows:
