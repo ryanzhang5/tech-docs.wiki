@@ -46,7 +46,7 @@ A query containing a group by clause is processed in the following way:
 having clause working against every group
 ```
 
-
+http://zh.wikipedia.org/wiki/%E8%BF%9E%E6%8E%A5_(SQL)
 
 3, JOIN
 
