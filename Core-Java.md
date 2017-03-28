@@ -295,8 +295,8 @@ _**you must surround a wait( ) with a while loop that checks the condition(s) of
 
 
 
+### Missed Signals
 
-###Missed Signals
 When two threads are coordinated using notify( )/wait( ) or notifyAll( )/wait( ), it’s possible to miss a signal. Suppose T1 is a thread that notifies T2, and that the two threads are implemented using the following (flawed) approach:
 
 T1:
